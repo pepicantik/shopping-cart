@@ -1,14 +1,24 @@
-import Label from "./Label";
+import { forwardRef } from "react";
 import Input from "./Input";
 
-const InputForm = (props) => {
-    const {label, name, type, placeholder, autoFocus} = props;
-    return (
-    <div className="mb-6">
-    <Label htmlFor={name}>{label}</Label>
-    <Input name={name} type={type} placeholder={placeholder} autoFocus={autoFocus} />
-    </div>
-    );
-};
+const InputForm = forwardRef((props, ref) => {
+  const { label, name, type, placeholder, autoFocus, error, ...rest } = props;
 
+  return (
+    <div className="mb-2">
+      <Input
+        label={label}
+        name={name}
+        type={type}
+        placeholder={placeholder}
+        autoFocus={autoFocus}
+        error={error}
+        ref={ref} // Oper ref ke Input
+        {...rest} // Oper onChange & onBlur ke Input
+      />
+    </div>
+  );
+});
+
+InputForm.displayName = "InputForm";
 export default InputForm;
